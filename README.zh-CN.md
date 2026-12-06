@@ -1,65 +1,66 @@
-# AlonaBot Go 插件模板
+# 今日小猪 · AlonaBot
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+使用 AlonaBot v0.5.0 Go SDK 重写的每日抽猪插件，移植自 [MegSopern/astrbot_plugin_rollpig](https://github.com/MegSopern/astrbot_plugin_rollpig)。包含原版 96 种小猪插画、描述与性格解析。
 
-从这个模板创建 AlonaBot Go 插件，直接使用 Core 编码规范、集成测试、i18n、双语文档和 GitHub 自动化。本仓基于组织模板 `AlonaBot/alonabot-plugin-template`，计划发布为 `FlanChanXwO/alonabot-plugin-template`。官方插件与个人插件共用这套布局和贡献流程。
+发送 `/今日小猪` 或 `/pig` 获取今日卡片。同一平台用户跨群聊与私聊共享当天结果，记录保存在 SDK 受管 SQLite 中，重启后保留。默认按 `Asia/Shanghai` 的日期重置。
 
-## 创建插件
+## 命令
 
-1. 在 GitHub 选择 **Use this template → Create a new repository**，仓库名使用 `alonabot-plugin-<name>`。
-2. 克隆新仓库，在根目录运行改名脚本：
+以下名称均可加命令前缀使用：
 
-```fish
-bash scripts/rename.sh AlonaBot builtin
-```
+`今日小猪`、`抽小猪`、`我的小猪`、`rollpig`、`pig`、`猪咪`、`猪`、`🐖`、`🐷`、`㊗️`。
 
-这个例子用于创建 `AlonaBot/alonabot-plugin-builtin`。个人插件填写自己的账号和小写短名，例如 `my-plugin`，省略 `alonabot-plugin-` 前缀。Go 包名去掉连字符（`myplugin`）。脚本对尚未改名的模板执行一次，使用普通文件移动。
+私聊直接发送触发词也会响应。开启 `wake_free_trigger` 后，普通消息以触发词开头或结尾也会响应。
 
-开发前核对这些替换：
+## 配置
 
-| 位置 | 替换或检查内容 |
-| --- | --- |
-| [go.mod](go.mod)、Go import | `github.com/OWNER/alonabot-plugin-example` → 自己的 module 路径 |
-| [plugin.go](plugin.go)、[plugin_test.go](plugin_test.go)、[internal/example](internal/example) | `example` 包名与实现目录 → 自己的 Go 包名 |
-| [cmd/alonabot-plugin-example](cmd/alonabot-plugin-example) | 可执行入口目录 → `alonabot-plugin-<name>` |
-| [plugin.yaml](plugin.yaml) | ID、名称、作者、来源和描述；source 与新仓库一致 |
-| [LICENSE](LICENSE) | `OWNER` 与版权年份 |
-| 文档、公共技能与 GitHub 设置 | 改名后的路径、项目介绍、标签、按需配置的指派人与仓库 URL |
+在 AlonaBot 插件配置页修改，支持会话 Profile 覆盖。
 
-脚本替换 module、import、包名、目录、插件 ID/name/source/author、版权人和对应公共文本。描述、版权年份与项目特有文档手动修改。手动替换步骤见[开发指南](docs/development.zh-CN.md)。
+| 配置 | 默认值 | 用途 |
+| --- | --- | --- |
+| `at_view_pig` | `false` | 允许命令携带一个 @，查看对方的今日小猪 |
+| `at_reply_user` | `true` | 群聊回复时 @ 抽取对象 |
+| `wake_free_trigger` | `false` | 开启首尾触发词匹配 |
+| `timezone` | `Asia/Shanghai` | 每日重置所用的 IANA 时区 |
+| `protected_users` | `[]` | 拒绝被 @ 查询的用户，填写平台用户 ID 或 `adapter:user` |
 
-## 运行示例
+原版依据 AstrBot 全局管理员名单保护被查询对象；本插件通过 `protected_users` 显式配置保护名单。@ 查询默认关闭。
 
-使用 `go.mod` 声明的 Go 版本，本地由 asdf 管理。保留模板的 SDK 声明 `latest`，按 CI 相同方式拉取：
+## 检查与打包
+
+需要 Go 1.27.3+，CLI 和 SDK 均使用 v0.5.0：
 
 ```fish
-go get github.com/AlonaBot/AlonaBot@latest
-go mod download github.com/AlonaBot/AlonaBot
-env GOTOOLCHAIN=(go env GOVERSION) go -C (go list -m -f '{{.Dir}}' github.com/AlonaBot/AlonaBot) install ./cmd/alonabot
-alonabot run . --data-dir ./data
+go run github.com/AlonaBot/AlonaBot/cmd/alonabot@v0.5.0 check .
+go run github.com/AlonaBot/AlonaBot/cmd/alonabot@v0.5.0 test .
+go run github.com/AlonaBot/AlonaBot/cmd/alonabot@v0.5.0 pack . --target linux/amd64
 ```
 
-将 Go bin 目录加入 PATH。在交互终端输入 `/hello`，默认回复 `Hello AlonaBot`。开发模式会在源码变化后重载。配置、语言和平台使用见[使用指南](docs/usage.zh-CN.md)。
-
-Go 会将 `latest` 解析为具体版本并更新 `go.mod`/`go.sum`，派生仓库中应审阅这些变化。CI 与发布保留组织模板的 `go get ...@latest` 步骤。
-
-## 开发、测试与发布
-
-`plugin.go` 创建插件，`internal/example/register.go` 集中登记全部命令，`internal/example/handler/` 每个命令一个文件，业务逻辑归 `internal/example/`。`cmd/alonabot-plugin-example/main.go` 调用 `sdk.Run`。命令直接登记在根插件。
+将 `bin/` 中的归档复制到 Core 可读取的位置，然后安装并启用：
 
 ```fish
-go build ./...
-go vet ./...
-go test ./...
-alonabot check .
-alonabot test .
-alonabot pack . --target linux/amd64 --out bin
+alonabot install /path/to/alonabot-plugin-rollpig-0.1.1-linux-amd64.tar.gz --data-dir /path/to/data --yes
+alonabot enable alonabot-plugin-rollpig --data-dir /path/to/data
 ```
 
-[plugin_test.go](plugin_test.go) 使用真实 Core 与测试 Adapter 进行集成测试。发布时更新 `plugin.yaml` 与 `changelog/<版本>/en-US.md`、`zh-CN.md`，推送匹配的 `v*` 标签。发布工作流通过 `scripts/release.sh` 打包五平台归档并生成双语说明。
+## 修改小猪卡片
 
-- [使用](docs/usage.zh-CN.md) · [开发](docs/development.zh-CN.md) · [发布](docs/releasing.zh-CN.md)
-- [贡献指南](CONTRIBUTING.zh-CN.md) · [编码规范](docs/coding-standards.zh-CN.md)
-- [组件开发文档](https://alonabot.github.io/)
+卡片在构建前生成，随 Go 程序嵌入。每次请求只读取静态卡片并以内联图片发送，运行期间无 Python 依赖，也无需创建或清理临时图片。
 
-[MIT License](LICENSE)
+修改 `internal/rollpig/resource/pig.json`、`internal/rollpig/resource/image/` 或 `internal/rollpig/resource/font/` 后，在已有 Pillow 的 Python 环境中执行 `scripts/render_cards.py`，再重新打包安装。图片按 `.png`、`.jpg`、`.jpeg`、`.webp`、`.gif` 顺序查找；每张卡片生成时检查画布高度和 SDK 的 1 MiB 内联媒体限额。
+
+```fish
+uv run --no-project /path/to/python-with-pillow scripts/render_cards.py
+```
+
+## 来源与许可
+
+上游代码使用 MIT 许可证，原作者 Bear_lele、MegSopern 的版权声明保留在 [LICENSE](LICENSE)。小猪资料、图片和字体随上游资源一并移植；资源原有权利归各自权利人所有。
+
+## 工程与开发
+
+每日为同平台用户固定抽取一种小猪，跨群和私聊共享结果，保留 96 种插画与受管持久记录。
+
+基于个人模板创建，工程维护方式沿用 RSS 插件。SDK 与 CI／发行使用 `@latest`，CLI 与实际解析的 SDK 匹配。
+
+[使用](docs/usage.zh-CN.md) · [开发](docs/development.zh-CN.md) · [架构](ARCHITECTURE.md) · [规范](docs/coding-standards.zh-CN.md) · [贡献](CONTRIBUTING.zh-CN.md)

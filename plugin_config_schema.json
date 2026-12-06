@@ -1,7 +1,7 @@
 {
-  "recipient": {
-    "type": "string",
-    "description": "Greeting recipient",
-    "default": "AlonaBot"
-  }
+  "at_view_pig": {"type":"bool","description":"Allow viewing a mentioned user's daily pig","default":false,"profile":true},
+  "at_reply_user": {"type":"bool","description":"Mention the selected user in group replies","default":true,"profile":true},
+  "wake_free_trigger": {"type":"bool","description":"Match trigger words at the start or end without a command prefix","default":false,"profile":true},
+  "timezone": {"type":"string","description":"IANA timezone for the daily reset","default":"Asia/Shanghai","profile":true},
+  "protected_users": {"type":"list","description":"User IDs protected from mentioned-user draws (adapter:user or platform user ID)","default":[],"profile":true}
 }
