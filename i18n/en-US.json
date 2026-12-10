@@ -1,7 +1,0 @@
-{
-  "messages": {
-    "rollpig.prefix": "Here is your daily pig:",
-    "rollpig.multiple": "Please select only one pig at a time.",
-    "rollpig.protected": "This user is protected from mentioned-user draws."
-  }
-}

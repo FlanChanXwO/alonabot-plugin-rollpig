@@ -1,13 +1,34 @@
-# 今日小猪
+English · [简体中文](README.zh-CN.md)
 
-[简体中文](README.zh-CN.md)
+# Rollpig for AlonaBot
 
-Draw one of 96 illustrated pigs per platform user and day. Results persist across restarts and are shared across group and private chats.
+<p align="center">
+  <a href="https://github.com/FlanChanXwO/alonabot-plugin-rollpig/actions/workflows/ci.yml"><img src="https://github.com/FlanChanXwO/alonabot-plugin-rollpig/actions/workflows/ci.yml/badge.svg?branch=main" alt="Quality gate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT"></a>
+  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27.3-00ADD8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.27.3"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/AlonaBot-v0.6.0-22B8CF?style=flat-square" alt="AlonaBot Core v0.6.0"></a>
+  <a href="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig/"><img src="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
+</p>
 
-Send `/pig` or `/今日小猪`. Aliases include 抽小猪, 我的小猪, rollpig, 猪咪, 猪, 🐖, 🐷 and ㊗️. Exact triggers also work privately. `wake_free_trigger=false` controls prefix/suffix matching. `at_view_pig=false` enables querying one mentioned user; `at_reply_user=true` controls group mentions. `timezone=Asia/Shanghai` sets the daily boundary. `protected_users=[]` accepts user IDs or adapter:user identifiers. Records use managed SQLite-backed KV and survive restart. The 96 cards, images and fonts retain their original license notices. To edit assets, use internal/rollpig/resource and regenerate cards with scripts/render_cards.py in an existing Pillow environment using uv; the plugin itself renders no images at runtime. MIT license; upstream MegSopern/astrbot_plugin_rollpig.
+Send `/pig` to draw one of 96 illustrated cards. On the same adapter, you get the same card in group and private chats that day. Cards are bundled PNGs; the bot replies in Simplified Chinese.
 
-## Development
+## Install
 
-Generated from FlanChanXwO/alonabot-plugin-template and organized like the RSS plugin. CI and release builds use the SDK pinned in go.mod and build its matching CLI.
+With Go 1.27.3 and the AlonaBot v0.6.0 CLI, run the following from the plugin checkout. Change `linux/amd64` to your Core host's platform:
 
-[Usage](docs/usage.md) · [Development](docs/development.md) · [Architecture](ARCHITECTURE.md) · [Standards](docs/coding-standards.md) · [Contributing](CONTRIBUTING.md)
+```sh
+alonabot check .
+alonabot pack . --target linux/amd64
+```
+
+Import the resulting archive in WebUI, then enable **今日小猪**.
+
+## Use
+
+- `/今日小猪` or `/pig` shows your card. By default, an exact trigger without a prefix also works in private chats or messages addressed to the bot.
+- `/pig @someone` shows the mentioned user's card when `at_view_pig` is enabled. Protected users cannot be looked up this way.
+- Set `wake_free_trigger` to match triggers at either end of ordinary messages. The default daily reset timezone is `Asia/Shanghai`. See [all settings and defaults](plugin_config_schema.json).
+
+[Usage guide (Chinese)](docs/agent/usage.md) · [Development (Chinese)](docs/agent/development.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
+
+Ported from [MegSopern/astrbot_plugin_rollpig](https://github.com/MegSopern/astrbot_plugin_rollpig). Code retains the [MIT notice](LICENSE) for Bear_lele and MegSopern. Artwork, catalog and font rights remain with their respective owners.
