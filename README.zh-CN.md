@@ -29,6 +29,6 @@ alonabot pack . --target linux/amd64
 - 开启 `at_view_pig` 后，`/pig @某人` 可查看对方的卡片；受保护的用户无法被这样查询。
 - 开启 `wake_free_trigger` 后，普通消息以触发词开头或结尾时也会响应。每日重置默认使用 `Asia/Shanghai` 时区。见[全部配置与默认值](plugin_config_schema.json)。
 
-[使用指南](docs/usage.zh-CN.md) · [开发指南](docs/development.zh-CN.md) · [架构](ARCHITECTURE.md) · [贡献](CONTRIBUTING.zh-CN.md)
+[使用指南](docs/agent/usage.md) · [开发指南](docs/agent/development.md) · [架构](ARCHITECTURE.md) · [贡献](CONTRIBUTING.zh-CN.md)
 
 移植自 [MegSopern/astrbot_plugin_rollpig](https://github.com/MegSopern/astrbot_plugin_rollpig)。代码保留 Bear_lele 和 MegSopern 的 [MIT 许可声明](LICENSE)；小猪资料、插画和字体的权利归各自权利人所有。

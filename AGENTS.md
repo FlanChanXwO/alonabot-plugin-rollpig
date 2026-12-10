@@ -2,7 +2,7 @@
 
 公开入口在根包 New；注册位于 internal/rollpig。每日为同平台用户固定抽取一种小猪，跨群和私聊共享结果，保留 96 种插画与受管持久记录。
 
-按任务读取 [架构](ARCHITECTURE.md)、[编码规范](docs/coding-standards.zh-CN.md)、[开发指南](docs/development.zh-CN.md)、[贡献指南](CONTRIBUTING.zh-CN.md)和[文档索引](docs/index.zh-CN.md)。共享技能由个人模板子模块提供，本仓文档定义实际路径和验证方式。
+按任务读取 [架构](ARCHITECTURE.md)、[编码规范](docs/agent/coding-standards.md)、[开发指南](docs/agent/development.md)、[贡献指南](CONTRIBUTING.zh-CN.md)和[文档索引](docs/agent/index.md)。共享技能由个人模板子模块提供，本仓文档定义实际路径和验证方式。
 
 - 修改使用独立 worktree；提交、推送、发行及部署按本次明确授权执行。
 - 注释和内部维护文字用简体中文；日志、错误及 CLI 输出用英文；公开文档中英同步。

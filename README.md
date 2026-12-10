@@ -29,6 +29,6 @@ Import the resulting archive in WebUI, then enable **今日小猪**.
 - `/pig @someone` shows the mentioned user's card when `at_view_pig` is enabled. Protected users cannot be looked up this way.
 - Set `wake_free_trigger` to match triggers at either end of ordinary messages. The default daily reset timezone is `Asia/Shanghai`. See [all settings and defaults](plugin_config_schema.json).
 
-[Usage guide](docs/usage.md) · [Development](docs/development.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
+[Usage guide (Chinese)](docs/agent/usage.md) · [Development (Chinese)](docs/agent/development.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
 Ported from [MegSopern/astrbot_plugin_rollpig](https://github.com/MegSopern/astrbot_plugin_rollpig). Code retains the [MIT notice](LICENSE) for Bear_lele and MegSopern. Artwork, catalog and font rights remain with their respective owners.
