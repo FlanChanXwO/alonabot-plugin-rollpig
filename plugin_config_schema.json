@@ -1,7 +1,7 @@
 {
-  "at_view_pig": {"type":"bool","description":"Allow viewing a mentioned user's daily pig","default":false,"profile":true},
-  "at_reply_user": {"type":"bool","description":"Mention the selected user in group replies","default":true,"profile":true},
-  "wake_free_trigger": {"type":"bool","description":"Match trigger words at the start or end without a command prefix","default":false,"profile":true},
-  "timezone": {"type":"string","description":"IANA timezone for the daily reset","default":"Asia/Shanghai","profile":true},
-  "protected_users": {"type":"list","description":"User IDs protected from mentioned-user draws (adapter:user or platform user ID)","default":[],"profile":true}
+  "at_view_pig": {"type":"bool","description":"允许 @ 他人查看今日小猪","default":false,"profile":true},
+  "at_reply_user": {"type":"bool","description":"群聊回复时 @ 抽取对象","default":true,"profile":true},
+  "wake_free_trigger": {"type":"bool","description":"免前缀触发：消息以触发词开头或结尾即可触发","default":false,"profile":true},
+  "timezone": {"type":"string","description":"每日重置时区（IANA 名称）","default":"Asia/Shanghai","profile":true},
+  "protected_users": {"type":"list","description":"禁止被 @ 查询的用户（平台用户 ID 或 adapter:user）","default":[],"profile":true}
 }
