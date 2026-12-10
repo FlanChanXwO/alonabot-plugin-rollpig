@@ -39,6 +39,7 @@ func replyDaily(c drawContext, daily *rollpig.Daily) error {
 	if err != nil {
 		return fmt.Errorf("load daily reset timezone: %w", err)
 	}
+
 	// 2. 同一平台用户跨会话共享当天结果，发送前提交受管记录。
 	pig, err := daily.Draw(c, message.UID(event.AdapterID, target), time.Now().In(location).Format(time.DateOnly))
 	if err != nil {
@@ -48,6 +49,7 @@ func replyDaily(c drawContext, daily *rollpig.Daily) error {
 	if err != nil {
 		return err
 	}
+
 	// 3. 内联发送随包提供的卡片，运行期间无需渲染或产生临时文件。
 	chain := message.Chain{}
 	if c.IsGroup() && c.Config().Bool("at_reply_user") {
