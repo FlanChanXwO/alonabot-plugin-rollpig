@@ -2,49 +2,27 @@ English · [简体中文](README.zh-CN.md)
 
 # Rollpig for AlonaBot
 
-Send `/pig` to draw one of 96 illustrated pig cards. Group and private chats on the same adapter share your daily result. The card is sent as an embedded PNG; running the plugin requires neither Python nor a rendering service. Bot replies, command help and setting descriptions use Simplified Chinese regardless of locale.
+<a href="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig/"><img src="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
+
+Send `/pig` to draw one of 96 illustrated cards. On the same adapter, you get the same card in group and private chats that day. Cards are bundled PNGs; the bot replies in Simplified Chinese.
 
 ## Install
 
-Build from an authorized checkout with Go 1.27.3 and the AlonaBot v0.6.0 CLI. In the plugin directory:
+With Go 1.27.3 and the AlonaBot v0.6.0 CLI, run the following from the plugin checkout. Change `linux/amd64` to your Core host's platform:
 
 ```sh
 alonabot check .
 alonabot pack . --target linux/amd64
 ```
 
-Choose a target matching the Core host. Import the resulting archive in WebUI, or run these on the Core host, replacing the paths with the archive and the existing Core data directory:
+Import the resulting archive in WebUI, then enable **今日小猪**.
 
-```sh
-alonabot install /path/to/archive.tar.gz --data-dir /path/to/data --yes
-alonabot enable alonabot-plugin-rollpig --data-dir /path/to/data
-```
+## Use
 
-## Commands
+- `/今日小猪` or `/pig` shows your card. By default, an exact trigger without a prefix also works in private chats or messages addressed to the bot.
+- `/pig @someone` shows the mentioned user's card when `at_view_pig` is enabled. Protected users cannot be looked up this way.
+- Set `wake_free_trigger` to match triggers at either end of ordinary messages. The default daily reset timezone is `Asia/Shanghai`. See [all settings and defaults](plugin_config_schema.json).
 
-| Example | Result |
-| --- | --- |
-| `/今日小猪` or `/pig` | Send the caller's card for today. |
-| `/pig @someone` | Send the mentioned user's card when `at_view_pig` is enabled. Multiple targets or a protected target get a text response instead. |
+[Usage guide](docs/usage.md) · [Development](docs/development.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
-Other aliases: `抽小猪`, `我的小猪`, `rollpig`, `猪咪`, `猪`, `🐖`, `🐷`, `㊗️`. Without a command prefix, an exact trigger works in private chats or when the message is addressed to the bot. The optional prefix/suffix rule below also accepts ordinary messages.
-
-## Configuration
-
-Settings support conversation Profiles. Records use Core-managed KV and survive restarts.
-
-| Setting | Default | Effect |
-| --- | --- | --- |
-| `at_view_pig` | `false` | Allow looking up a single mentioned user. The bot's own mention is not a target. |
-| `at_reply_user` | `true` | Mention the selected user in group card replies. |
-| `wake_free_trigger` | `false` | Match ordinary messages starting or ending with a trigger. |
-| `timezone` | `Asia/Shanghai` | IANA timezone used to determine today's date. |
-| `protected_users` | `[]` | Block mention-based lookups for these platform user IDs or `adapter:user` IDs. |
-
-## Assets and development
-
-To edit a card, update the [catalog, artwork or fonts](internal/rollpig/resource), then run `python3 scripts/render_cards.py` in an environment with Pillow before repacking. The plugin embeds the resulting [PNG files](internal/rollpig/cards).
-
-[Development](docs/development.md) · [Architecture](ARCHITECTURE.md) · [Coding standards](docs/coding-standards.md) · [Contributing](CONTRIBUTING.md)
-
-Ported from [MegSopern/astrbot_plugin_rollpig](https://github.com/MegSopern/astrbot_plugin_rollpig). The code retains the [MIT notice](LICENSE) for Bear_lele and MegSopern. Rights to the artwork, catalog and fonts remain with their respective owners.
+Ported from [MegSopern/astrbot_plugin_rollpig](https://github.com/MegSopern/astrbot_plugin_rollpig). Code retains the [MIT notice](LICENSE) for Bear_lele and MegSopern. Artwork, catalog and font rights remain with their respective owners.
