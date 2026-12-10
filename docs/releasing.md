@@ -29,7 +29,7 @@ git push origin v0.1.0
 
 ## Automated publishing
 
-Pushing a `v*` tag triggers [.github/workflows/release.yml](../.github/workflows/release.yml). It obtains the SDK with the existing `go get ...@latest` command, builds a matching CLI, runs tests, vet and `alonabot check .`, then calls [scripts/release.sh](../scripts/release.sh):
+Pushing a `v*` tag triggers [.github/workflows/release.yml](../.github/workflows/release.yml). It uses the SDK version pinned in `go.mod`, builds a matching CLI, runs tests, vet and `alonabot check .`, then calls [scripts/release.sh](../scripts/release.sh):
 
 ```fish
 bash scripts/release.sh v0.1.0 FlanChanXwO/alonabot-plugin-rollpig

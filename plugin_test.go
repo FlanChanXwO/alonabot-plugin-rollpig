@@ -15,7 +15,7 @@ func TestDailyPig(t *testing.T) {
 	p := New()
 	var session context.Context
 	p.OnReady(func(ctx context.Context) error { session = context.WithoutCancel(ctx); return nil })
-	h := plugintest.Start(t, plugintest.Plugin(p))
+	h := plugintest.New(t).Plugin(p).Start()
 	location, err := time.LoadLocation("Asia/Shanghai")
 	if err != nil {
 		t.Fatal(err)
