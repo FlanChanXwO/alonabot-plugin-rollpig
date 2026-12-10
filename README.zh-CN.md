@@ -2,7 +2,13 @@
 
 # AlonaBot 今日小猪
 
-<a href="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig/"><img src="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
+<p align="center">
+  <a href="https://github.com/FlanChanXwO/alonabot-plugin-rollpig/actions/workflows/ci.yml"><img src="https://github.com/FlanChanXwO/alonabot-plugin-rollpig/actions/workflows/ci.yml/badge.svg?branch=main" alt="Quality gate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT"></a>
+  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27.3-00ADD8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.27.3"></a>
+  <a href="#安装"><img src="https://img.shields.io/badge/AlonaBot-v0.6.0-22B8CF?style=flat-square" alt="AlonaBot Core v0.6.0"></a>
+  <a href="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig/"><img src="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
+</p>
 
 发送 `/pig`，从 96 张插画中抽取今天的小猪。同一账号在同一适配器的群聊和私聊里抽到同一张。插件自带 PNG 卡片，机器人固定用简体中文回复。
 
