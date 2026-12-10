@@ -1,6 +1,6 @@
 # 今日小猪 · AlonaBot
 
-使用 AlonaBot v0.5.0 Go SDK 重写的每日抽猪插件，移植自 [MegSopern/astrbot_plugin_rollpig](https://github.com/MegSopern/astrbot_plugin_rollpig)。包含原版 96 种小猪插画、描述与性格解析。
+使用 AlonaBot v0.6.0 Go SDK 重写的每日抽猪插件，移植自 [MegSopern/astrbot_plugin_rollpig](https://github.com/MegSopern/astrbot_plugin_rollpig)。包含原版 96 种小猪插画、描述与性格解析。
 
 发送 `/今日小猪` 或 `/pig` 获取今日卡片。同一平台用户跨群聊与私聊共享当天结果，记录保存在 SDK 受管 SQLite 中，重启后保留。默认按 `Asia/Shanghai` 的日期重置。
 
@@ -28,12 +28,12 @@
 
 ## 检查与打包
 
-需要 Go 1.27.3+，CLI 和 SDK 均使用 v0.5.0：
+需要 Go 1.27.3+，CLI 和 SDK 均使用 v0.6.0：
 
 ```fish
-go run github.com/AlonaBot/AlonaBot/cmd/alonabot@v0.5.0 check .
-go run github.com/AlonaBot/AlonaBot/cmd/alonabot@v0.5.0 test .
-go run github.com/AlonaBot/AlonaBot/cmd/alonabot@v0.5.0 pack . --target linux/amd64
+go run github.com/AlonaBot/AlonaBot/cmd/alonabot@v0.6.0 check .
+go run github.com/AlonaBot/AlonaBot/cmd/alonabot@v0.6.0 test .
+go run github.com/AlonaBot/AlonaBot/cmd/alonabot@v0.6.0 pack . --target linux/amd64
 ```
 
 将 `bin/` 中的归档复制到 Core 可读取的位置，然后安装并启用：
@@ -61,6 +61,6 @@ uv run --no-project /path/to/python-with-pillow scripts/render_cards.py
 
 每日为同平台用户固定抽取一种小猪，跨群和私聊共享结果，保留 96 种插画与受管持久记录。
 
-基于个人模板创建，工程维护方式沿用 RSS 插件。SDK 与 CI／发行使用 `@latest`，CLI 与实际解析的 SDK 匹配。
+基于个人模板创建，工程维护方式沿用 RSS 插件。CI 和发行均使用 go.mod 中锁定的 SDK 构建对应 CLI。
 
 [使用](docs/usage.zh-CN.md) · [开发](docs/development.zh-CN.md) · [架构](ARCHITECTURE.md) · [规范](docs/coding-standards.zh-CN.md) · [贡献](CONTRIBUTING.zh-CN.md)

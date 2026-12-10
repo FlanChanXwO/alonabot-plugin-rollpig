@@ -16,8 +16,11 @@ import (
 	_ "time/tzdata"
 
 	"github.com/AlonaBot/AlonaBot/sdk"
+	"github.com/AlonaBot/AlonaBot/sdk/config"
 	"github.com/AlonaBot/AlonaBot/sdk/kv"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
+	"github.com/AlonaBot/AlonaBot/sdk/permission"
+	"github.com/AlonaBot/AlonaBot/sdk/send"
 )
 
 //go:embed resource/pig.json cards/*.png
@@ -56,7 +59,7 @@ func Register(p *sdk.Plugin) {
 		}
 		return nil
 	})
-	command := p.Command(triggers[0]).Permission(sdk.Anyone).Menu().Description("Draw your daily pig").Args("tail").Optional("tail")
+	command := p.Command(triggers[0]).Permission(permission.Anyone).Menu().Description("Draw your daily pig").Args("tail").Optional("tail")
 	for _, alias := range triggers[1:] {
 		command.Alias(alias)
 	}
@@ -66,7 +69,7 @@ func Register(p *sdk.Plugin) {
 		words[i] = regexp.QuoteMeta(trigger)
 	}
 	edge := "(?:" + strings.Join(words, "|") + ")"
-	p.Regex("(?i)(?:^" + edge + "|" + edge + "$)").ID("rollpig.wake-free").Permission(sdk.Anyone).Rule(func(c *sdk.RuleContext) (bool, error) {
+	p.Regex("(?i)(?:^" + edge + "|" + edge + "$)").ID("rollpig.wake-free").Permission(permission.Anyone).Rule(func(c *sdk.RuleContext) (bool, error) {
 		if c.CommandConsumed() {
 			return false, nil
 		}
@@ -77,10 +80,21 @@ func Register(p *sdk.Plugin) {
 			addressed = addressed || payload.ToMe
 		}
 		return c.Config().Bool("wake_free_trigger") || addressed && exact, nil
-	}).Handle(d.send)
+	}).Handle(func(c *sdk.RegexContext) error { return d.send(c) })
 }
 
-func (d *drawing) send(c *sdk.CommandContext) error {
+// drawContext 限定命令与正则消息抽取使用的 SDK 能力。
+type drawContext interface {
+	context.Context
+	Event() *message.Event
+	Config() config.Values
+	IsGroup() bool
+	T(string, ...any) string
+	Reply(string, ...message.Segment) error
+	Send(message.Content, ...send.Options) (*message.SendResult, error)
+}
+
+func (d *drawing) send(c drawContext) error {
 	// 1. 从原消息中提取目标，排除作为命令唤醒用途的机器人自身。
 	event := c.Event()
 	target := event.Actor.ExternalUserID
