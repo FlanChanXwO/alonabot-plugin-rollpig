@@ -19,7 +19,7 @@ import (
 type drawContext interface {
 	context.Context
 	Event() *message.Event
-	Config() config.Values
+	Config() config.Config
 	IsGroup() bool
 	Reply(string, ...message.Segment) error
 	Send(message.Content, ...send.Options) (*message.SendResult, error)
@@ -63,7 +63,7 @@ func replyDaily(c drawContext, daily *rollpig.Daily) error {
 // drawTarget 根据会话配置选取操作者或被提及者；机器人自身的 @ 不参与计数。
 //
 // 成功返回平台用户 ID 和空字符串。拒绝查询时返回空 ID 和已有的提示文案。
-func drawTarget(event *message.Event, cfg config.Values) (string, string) {
+func drawTarget(event *message.Event, cfg config.Config) (string, string) {
 	if !cfg.Bool("at_view_pig") {
 		return event.Actor.ExternalUserID, ""
 	}
