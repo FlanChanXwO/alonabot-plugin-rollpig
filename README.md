@@ -5,7 +5,7 @@ English · [简体中文](README.zh-CN.md)
 <p align="center">
   <a href="https://github.com/FlanChanXwO/alonabot-plugin-rollpig/actions/workflows/ci.yml"><img src="https://github.com/FlanChanXwO/alonabot-plugin-rollpig/actions/workflows/ci.yml/badge.svg?branch=main" alt="Quality gate"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT"></a>
-  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27.3-00ADD8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.27.3"></a>
+  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27.5-00ADD8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.27.5"></a>
   <a href="#install"><img src="https://img.shields.io/badge/AlonaBot%20Protocol-3.0-22B8CF?style=flat-square" alt="AlonaBot component protocol 3.0"></a>
   <a href="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig/"><img src="https://hits.sh/github.com/FlanChanXwO/alonabot-plugin-rollpig.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
 </p>
@@ -16,7 +16,7 @@ Send `/pig` to draw one of 96 illustrated cards. On the same adapter, you get th
 
 Source builds require **component protocol 3.0**. Build the CLI from the SDK pinned in `go.mod`. Upgrade Core and all components together; protocol 2 packages cannot run on this Core.
 
-With Go 1.27.3 and the matching AlonaBot CLI, run the following from the plugin checkout. Change `linux/amd64` to your Core host's platform:
+With Go 1.27.5 and the matching AlonaBot CLI, run the following from the plugin checkout. Change `linux/amd64` to your Core host's platform:
 
 ```sh
 alonabot check .
